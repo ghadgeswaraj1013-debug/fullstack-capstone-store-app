@@ -3,7 +3,7 @@
 A modular, responsive single-page inventory and catalog management application featuring simulated role-based authentication, real-time search and filtering, full CRUD operations, and client-side state persistence.
 
 ## Project Links
-- **Live Deployed App:** https://fullstack-capstone-store-app.vercel.app
+- **Live Deployed App:** https://ghadgeswaraj1013-debug.github.io/fullstack-capstone-store-app/
 - **GitHub Repository:** https://github.com/ghadgeswaraj1013-debug/fullstack-capstone-store-app
 
 ## System Architecture Diagram
