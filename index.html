@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexStore | Capstone Inventory & Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Authentication Simulation View -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-card">
+      <h1>ApexStore Capstone</h1>
+      <p class="subtitle">Sign in to manage catalog & inventory</p>
+      <form id="login-form">
+        <label for="username">Full Name</label>
+        <input type="text" id="username" placeholder="e.g. Swaraj Ghadge" required />
+
+        <label for="role">Role</label>
+        <select id="role">
+          <option value="Store Admin">Store Admin (Full CRUD)</option>
+          <option value="Catalog Manager">Catalog Manager</option>
+        </select>
+
+        <button type="submit" class="btn-primary full-width">Login to Dashboard</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Capstone Dashboard View -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div>
+        <h1>ApexStore Dashboard</h1>
+        <small id="user-badge"></small>
+      </div>
+      <button id="logout-btn" class="btn-danger" type="button">Logout</button>
+    </header>
+
+    <main class="container">
+      <!-- CRUD Create / Update Form -->
+      <section class="panel">
+        <h2 id="form-title">Add New Product (Create)</h2>
+        <form id="product-form" class="crud-form">
+          <input type="hidden" id="edit-id" />
+          <input type="text" id="prod-name" placeholder="Product Name" required />
+          <select id="prod-category" required>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Office">Office</option>
+          </select>
+          <input type="number" id="prod-price" placeholder="Price ($)" min="1" step="0.01" required />
+          <input type="number" id="prod-stock" placeholder="Stock Qty" min="0" required />
+          <div class="form-actions">
+            <button type="submit" id="save-btn" class="btn-primary">Save Item</button>
+            <button type="button" id="cancel-edit-btn" class="btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Interactive Catalog Controls -->
+      <section class="controls">
+        <input type="search" id="search-input" placeholder="Search catalog by name..." />
+        <select id="filter-category">
+          <option value="All">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Office">Office</option>
+        </select>
+      </section>
+
+      <!-- Stats Bar -->
+      <section class="stats-bar">
+        <span>Total Items: <strong id="stat-total">0</strong></span>
+        <span>Total Inventory Value: <strong id="stat-value">$0.00</strong></span>
+      </section>
+
+      <!-- Product Catalog Grid (Read / Update / Delete) -->
+      <section id="catalog-grid" class="grid"></section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
